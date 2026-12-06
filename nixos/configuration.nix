@@ -34,7 +34,7 @@
   nix = {
     settings = {
       # Enable flakes and new 'nix' command
-      experimental-features = "nix-command flakes";
+      experimental-features = [ "nix-command flakes" ];
       # Opinionated: disable global registry
       flake-registry = "";
     };
@@ -115,15 +115,20 @@
   fonts.packages = with pkgs; [
     nerd-fonts.iosevka
   ];
-
   environment = {
     localBinInPath = true;
     plasma6.excludePackages = with pkgs.kdePackages; [
       ark
-      okular
+      kate
+      kmail
       konsole
+      kontact
       elisa
+      merkuro
+      kon
       kwallet
+      kwalletmanager
+      okular
       qrca
     ];
     systemPackages = with pkgs; [

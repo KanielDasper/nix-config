@@ -1,5 +1,5 @@
 # Nix Config
 
-To apply system configuration
+To apply system configuration:
 
-$ sudo nixos-rebuild switch --flake .#hostname 
+$ sudo nixos-rebuild switch --flake .#nixos 

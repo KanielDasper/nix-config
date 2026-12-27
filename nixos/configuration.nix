@@ -1,17 +1,13 @@
 # This is your system's configuration file.
 # Use this to configure your system environment (it replaces /etc/nixos/configuration.nix)
 {
-  inputs,
-  lib,
-  config,
   pkgs,
   ...
 }:
 {
-  # You can import other NixOS modules here
   imports = [
-    # Import your generated (nixos-generate-config) hardware configuration
     ./hardware-configuration.nix
+    ../modules/keyd.nix
   ];
 
   nixpkgs = {
@@ -32,16 +28,10 @@
   };
 
   nix = {
-    settings = {
-      # Enable flakes and new 'nix' command
-      experimental-features = [ "nix-command flakes" ];
-      # Opinionated: disable global registry
-      flake-registry = "";
-    };
+    settings.experimental-features = [ "nix-command flakes" ];
     channel.enable = false;
   };
 
-  # FIXME: Add the rest of your current configuration
   time.timeZone = "Europe/Copenhagen";
   i18n.defaultLocale = "en_DK.UTF-8";
   i18n.extraLocaleSettings = {
@@ -55,9 +45,7 @@
     LC_TELEPHONE = "da_DK.UTF-8";
     LC_TIME = "da_DK.UTF-8";
   };
-
   console.keyMap = "dk-latin1";
-
   hardware = {
     bluetooth.enable = true;
     graphics.enable = true;
@@ -86,20 +74,6 @@
 
   services = {
     xserver.videoDrivers = [ "nvidia" ];
-    keyd = {
-      enable = true;
-      keyboards = {
-        default = {
-          ids = [ "*" ];
-          settings = {
-            main = {
-              capslock = "layer(control)";
-              "`" = "macro(G-4)";
-            };
-          };
-        };
-      };
-    };
     hardware.openrgb.enable = true;
     pipewire = {
       enable = true;
@@ -122,31 +96,10 @@
       };
     };
   };
-
   fonts.packages = with pkgs; [
     nerd-fonts.iosevka
   ];
   environment = {
-    etc."libinput/local-overrides.quirks".text = ''
-      [Serial Keyboards]
-      MatchUdevType=keyboard
-      MatchName=keyd virtual keyboard
-      AttrKeyboardIntegration=internal
-    '';
-    localBinInPath = true;
-    plasma6.excludePackages = with pkgs.kdePackages; [
-      ark
-      kate
-      kmail
-      konsole
-      kontact
-      elisa
-      merkuro
-      kwallet
-      kwalletmanager
-      okular
-      qrca
-    ];
     systemPackages = with pkgs; [
       uv
       git
@@ -162,10 +115,9 @@
       ripgrep
       tmux
       openrgb
-      keyd
     ];
+    localBinInPath = true;
   };
-  # FIXME: Finished adding rest of the current configuration
 
   networking = {
     hostName = "nixos";

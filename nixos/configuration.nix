@@ -86,6 +86,21 @@
 
   services = {
     xserver.videoDrivers = [ "nvidia" ];
+    keyd = {
+      enable = true;
+      keyboards = {
+        default = {
+          ids = [ "*" ];
+          settings = {
+            main = {
+              capslock = "layer(control)";
+              "`" = "macro(G-4)";
+            };
+          };
+        };
+      };
+    };
+    hardware.openrgb.enable = true;
     pipewire = {
       enable = true;
       alsa.enable = true;
@@ -106,16 +121,18 @@
         };
       };
     };
-    input-remapper = {
-      enable = true;
-      enableUdevRules = true;
-    };
   };
 
   fonts.packages = with pkgs; [
     nerd-fonts.iosevka
   ];
   environment = {
+    etc."libinput/local-overrides.quirks".text = ''
+      [Serial Keyboards]
+      MatchUdevType=keyboard
+      MatchName=keyd virtual keyboard
+      AttrKeyboardIntegration=internal
+    '';
     localBinInPath = true;
     plasma6.excludePackages = with pkgs.kdePackages; [
       ark
@@ -125,7 +142,6 @@
       kontact
       elisa
       merkuro
-      kon
       kwallet
       kwalletmanager
       okular
@@ -142,10 +158,11 @@
       ghostty
       protonup-qt
       thunderbird
-      input-remapper
       zathura
       ripgrep
       tmux
+      openrgb
+      keyd
     ];
   };
   # FIXME: Finished adding rest of the current configuration

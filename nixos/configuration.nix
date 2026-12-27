@@ -1,9 +1,10 @@
-{ pkgs }:
+{ pkgs, ... }:
 {
   imports = [
     ./hardware-configuration.nix
     ../modules/keyd.nix
     ../modules/kde.nix
+    ../modules/zsh.nix
   ];
   nix = {
     settings.experimental-features = [ "nix-command flakes" ];
@@ -35,6 +36,10 @@
     LC_TIME = "da_DK.UTF-8";
   };
   console.keyMap = "dk-latin1";
+  fonts.packages = with pkgs; [
+    nerd-fonts.iosevka
+  ];
+
   hardware = {
     bluetooth.enable = true;
     graphics.enable = true;
@@ -46,7 +51,6 @@
       open = true; # Listed here https://github.com/NVIDIA/open-gpu-kernel-modules
     };
   };
-
   programs = {
     firefox.enable = true;
     nix-ld.enable = true;
@@ -54,10 +58,6 @@
     steam = {
       enable = true;
       gamescopeSession.enable = true;
-    };
-    zsh = {
-      enable = true;
-      syntaxHighlighting.enable = true;
     };
   };
 
@@ -69,31 +69,27 @@
       alsa.enable = true;
       alsa.support32Bit = true;
       pulse.enable = true;
+      jack.enable = true;
     };
+  };
 
-  };
-  fonts.packages = with pkgs; [
-    nerd-fonts.iosevka
+  environment.systemPackages = with pkgs; [
+    uv
+    git
+    nixd
+    nixfmt
+    wget
+    neovim
+    discord
+    ghostty
+    protonup-qt
+    thunderbird
+    zathura
+    ripgrep
+    tmux
+    openrgb
   ];
-  environment = {
-    systemPackages = with pkgs; [
-      uv
-      git
-      nixd
-      nixfmt
-      wget
-      neovim
-      discord
-      ghostty
-      protonup-qt
-      thunderbird
-      zathura
-      ripgrep
-      tmux
-      openrgb
-    ];
-    localBinInPath = true;
-  };
+  environment.localBinInPath = true;
 
   networking = {
     hostName = "nixos";
@@ -112,6 +108,5 @@
       shell = pkgs.zsh;
     };
   };
-
   system.stateVersion = "26.11";
 }

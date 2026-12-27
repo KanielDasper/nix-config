@@ -1,21 +1,15 @@
-# This is your system's configuration file.
-# Use this to configure your system environment (it replaces /etc/nixos/configuration.nix)
-{
-  pkgs,
-  ...
-}:
+{ pkgs }:
 {
   imports = [
     ./hardware-configuration.nix
     ../modules/keyd.nix
+    ../modules/kde.nix
   ];
-
-  nixpkgs = {
-    overlays = [ ];
-    config = {
-      allowUnfree = true;
-    };
+  nix = {
+    settings.experimental-features = [ "nix-command flakes" ];
+    channel.enable = false;
   };
+  nixpkgs.config.allowUnfree = true;
   boot = {
     loader.grub = {
       enable = true;
@@ -25,11 +19,6 @@
     kernel.sysctl = {
       "vm.max_map_count" = 2147483642;
     };
-  };
-
-  nix = {
-    settings.experimental-features = [ "nix-command flakes" ];
-    channel.enable = false;
   };
 
   time.timeZone = "Europe/Copenhagen";
@@ -82,19 +71,6 @@
       pulse.enable = true;
     };
 
-    desktopManager.plasma6.enable = true;
-    displayManager.sddm = {
-      enable = true;
-      theme = "breeze";
-      wayland.enable = true;
-      enableHidpi = true;
-      settings = {
-        Autologin = {
-          Session = "plasma.desktop";
-          User = "dan-nix";
-        };
-      };
-    };
   };
   fonts.packages = with pkgs; [
     nerd-fonts.iosevka

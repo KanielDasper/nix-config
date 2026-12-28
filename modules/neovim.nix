@@ -9,8 +9,18 @@
       nvim-lspconfig
       vim-fugitive
     ];
+    extraPackages = with pkgs; [
+      jdt-language-server
+      lua-language-server
+      nixd
+      nixfmt
+      ripgrep
+      ruff
+      tombi
+      ty
+      vscode-json-languageserver
+    ];
     initLua = ''
-    vim.opt.number = true
     vim.opt.number = true
     vim.opt.undofile = true
     vim.opt.cursorline = true
@@ -20,7 +30,6 @@
     vim.opt.shiftwidth = 2
     vim.opt.signcolumn = "yes"
     vim.opt.clipboard = "unnamedplus"
-    vim.opt.grepprg = "rg --vimgrep --smart-case"
     vim.opt.completeopt = { "menuone", "fuzzy", "noselect", "popup" }
     vim.cmd.colorscheme("retrobox")
     vim.api.nvim_set_hl(0, "Normal", { bg = "NONE" })
@@ -64,7 +73,7 @@
       "nixd",
       "nixfmt",
       "ruff",
-      "stylua",
+      "lua_ls",
       "tombi",
       "tsc",
       "ty",

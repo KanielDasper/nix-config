@@ -6,20 +6,35 @@
     ../modules/keyd.nix
     ../modules/zsh.nix
   ];
-  nix = {
-    settings.experimental-features = [ "nix-command flakes" ];
-    channel.enable = false;
-  };
+  nix.settings.experimental-features = [ "nix-command flakes" ];
+  nix.channel.enable = false;
+
   nixpkgs.config.allowUnfree = true;
-  boot = {
-    loader.grub = {
-      enable = true;
-      device = "/dev/nvme0n1";
-      useOSProber = true;
-    };
-    kernel.sysctl = {
-      "vm.max_map_count" = 2147483642;
-    };
+
+  boot.loader.grub = {
+    enable = true;
+    device = "/dev/nvme0n1";
+    useOSProber = true;
+  };
+  boot.kernel.sysctl = {
+    "vm.max_map_count" = 2147483642;
+  };
+
+  networking = {
+    hostName = "nixos";
+    networkmanager.enable = true;
+  };
+
+  hardware.bluetooth.enable = true;
+  hardware.graphics = {
+    enable = true;
+    enable32Bit = true;
+  };
+  hardware.nvidia = {
+    modesetting.enable = true;
+    powerManagement.enable = true;
+    nvidiaSettings = true;
+    open = true; # Listed here https://github.com/NVIDIA/open-gpu-kernel-modules
   };
 
   time.timeZone = "Europe/Copenhagen";
@@ -36,21 +51,8 @@
     LC_TIME = "da_DK.UTF-8";
   };
   console.keyMap = "dk-latin1";
-  fonts.packages = with pkgs; [
-    nerd-fonts.iosevka
-  ];
 
-  hardware = {
-    bluetooth.enable = true;
-    graphics.enable = true;
-    graphics.enable32Bit = true;
-    nvidia = {
-      modesetting.enable = true;
-      powerManagement.enable = true;
-      nvidiaSettings = true;
-      open = true; # Listed here https://github.com/NVIDIA/open-gpu-kernel-modules
-    };
-  };
+
   programs = {
     firefox.enable = true;
     nix-ld.enable = true;
@@ -61,38 +63,30 @@
     };
   };
 
-  services = {
-    xserver.videoDrivers = [ "nvidia" ];
-    hardware.openrgb.enable = true;
-    pipewire = {
-      enable = true;
-      alsa.enable = true;
-      alsa.support32Bit = true;
-      pulse.enable = true;
-    };
+  services.xserver.videoDrivers = [ "nvidia" ];
+  services.pipewire = {
+    enable = true;
+    alsa.enable = true;
+    alsa.support32Bit = true;
+    pulse.enable = true;
   };
 
+  environment.localBinInPath = true;
   environment.systemPackages = with pkgs; [
     uv
     vim
-    nixd
-    nixfmt
     wget
+    curl
     discord
     ghostty
     protonup-qt
     thunderbird
     zathura
-    ripgrep
-    tmux
-    openrgb
   ];
-  environment.localBinInPath = true;
-
-  networking = {
-    hostName = "nixos";
-    networkmanager.enable = true;
-  };
+  fonts.packages = with pkgs.nerd-fonts; [
+    iosevka
+    jetbrains-mono
+  ];
 
   users.users = {
     dan-nix = {

@@ -2,8 +2,8 @@
 {
   imports = [
     ./hardware-configuration.nix
-    ../modules/keyd.nix
     ../modules/kde.nix
+    ../modules/keyd.nix
     ../modules/zsh.nix
   ];
   nix = {
@@ -69,17 +69,15 @@
       alsa.enable = true;
       alsa.support32Bit = true;
       pulse.enable = true;
-      jack.enable = true;
     };
   };
 
   environment.systemPackages = with pkgs; [
     uv
-    git
+    vim
     nixd
     nixfmt
     wget
-    neovim
     discord
     ghostty
     protonup-qt

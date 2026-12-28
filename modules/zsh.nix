@@ -5,13 +5,11 @@
     enable = true;
     enableLsColors = true;
     enableCompletion = true;
-    enableSyntaxHighlighting = true;
+    syntaxHighlighting.enable = true;
     histSize = 10000;
     histFile = "$HOME/.cache/zsh_history";
     compInitDumpFile = "$HOME/.cache/zcompdump";
-    setOptions = [
-      "HIST_IGNORE_ALL_DUPS"
-    ];
+    setOptions = [ "HIST_IGNORE_ALL_DUPS" ];
     ohMyZsh = {
       enable = true;
       theme = "gentoo";

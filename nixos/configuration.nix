@@ -77,11 +77,7 @@
     vim
     wget
     curl
-    discord
-    ghostty
     protonup-qt
-    thunderbird
-    zathura
   ];
   fonts.packages = with pkgs.nerd-fonts; [
     iosevka

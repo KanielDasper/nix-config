@@ -4,7 +4,6 @@
     ./hardware-configuration.nix
     ../modules/kde.nix
     ../modules/keyd.nix
-    ../modules/zsh.nix
   ];
   boot.loader.grub = {
     enable = true;
@@ -15,29 +14,20 @@
     "vm.max_map_count" = 2147483642;
   };
 
-  nix.settings.experimental-features = [ "nix-command flakes" ];
-  nix.channel.enable = false;
-
-  nixpkgs.config.allowUnfree = true;
-
-
-  networking = {
-    hostName = "nixos";
-    networkmanager.enable = true;
-  };
-
   hardware.bluetooth.enable = true;
   hardware.graphics = {
     enable = true;
     enable32Bit = true;
   };
-  hardware.nvidia = {
-    modesetting.enable = true;
-    powerManagement.enable = true;
-    nvidiaSettings = true;
-    open = true; # Listed here https://github.com/NVIDIA/open-gpu-kernel-modules
+
+  services.pipewire = {
+    enable = true;
+    alsa.enable = true;
+    alsa.support32Bit = true;
+    pulse.enable = true;
   };
 
+  console.keyMap = "dk-latin1";
   time.timeZone = "Europe/Copenhagen";
   i18n.defaultLocale = "en_DK.UTF-8";
   i18n.extraLocaleSettings = {
@@ -51,51 +41,49 @@
     LC_TELEPHONE = "da_DK.UTF-8";
     LC_TIME = "da_DK.UTF-8";
   };
-  console.keyMap = "dk-latin1";
 
-
-  programs = {
-    firefox.enable = true;
-    nix-ld.enable = true;
-    gamemode.enable = true;
-    steam = {
-      enable = true;
-      gamescopeSession.enable = true;
-    };
+  networking = {
+    hostName = "nixos";
+    networkmanager.enable = true;
   };
-
-  services.xserver.videoDrivers = [ "nvidia" ];
-  services.pipewire = {
-    enable = true;
-    alsa.enable = true;
-    alsa.support32Bit = true;
-    pulse.enable = true;
-  };
-
-  environment.localBinInPath = true;
-  environment.systemPackages = with pkgs; [
-    uv
-    vim
-    wget
-    curl
-    protonup-qt
-  ];
-  fonts.packages = with pkgs.nerd-fonts; [
-    iosevka
-    jetbrains-mono
-  ];
 
   users.users = {
     dan-nix = {
       isNormalUser = true;
-      openssh.authorizedKeys.keys = [ ];
-      description = "Nix Machine";
-      extraGroups = [
-        "networkmanager"
-        "wheel"
-      ];
+      extraGroups = [ "wheel" ];
       shell = pkgs.zsh;
     };
   };
+
+  programs.firefox.enable = true;
+  programs.zsh.enable = true;
+  programs.nix-ld.enable = true;
+  programs.gamemode.enable = true;
+  programs.steam = {
+    enable = true;
+    gamescopeSession.enable = true;
+  };
+  hardware.nvidia = {
+    modesetting.enable = true;
+    powerManagement.enable = true;
+    nvidiaSettings = true;
+    open = true; # Listed here https://github.com/NVIDIA/open-gpu-kernel-modules
+  };
+  services.xserver.videoDrivers = [ "nvidia" ];
+
+  environment.systemPackages = with pkgs; [
+    vim
+    git
+    wget
+    curl
+    ghostty
+  ];
+
+  fonts.packages = with pkgs.nerd-fonts; [
+    iosevka
+  ];
+
+  nixpkgs.config.allowUnfree = true;
+  nix.settings.experimental-features = [ "nix-command flakes" ];
   system.stateVersion = "26.11";
 }

@@ -53,7 +53,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
 vim.lsp.enable({
   "jdtls",
   "jsonls",
-  "nixd",
+  "nil_ls",
   "ruff",
   "stylua",
   "tombi",

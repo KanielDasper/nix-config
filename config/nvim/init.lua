@@ -1,6 +1,5 @@
 vim.opt.wrap = false
 vim.opt.number = true
-vim
 vim.opt.undofile = true
 vim.opt.cursorline = true
 vim.opt.smartcase = true

@@ -6,11 +6,6 @@
     ../modules/keyd.nix
     ../modules/zsh.nix
   ];
-  nix.settings.experimental-features = [ "nix-command flakes" ];
-  nix.channel.enable = false;
-
-  nixpkgs.config.allowUnfree = true;
-
   boot.loader.grub = {
     enable = true;
     device = "/dev/nvme0n1";
@@ -19,6 +14,12 @@
   boot.kernel.sysctl = {
     "vm.max_map_count" = 2147483642;
   };
+
+  nix.settings.experimental-features = [ "nix-command flakes" ];
+  nix.channel.enable = false;
+
+  nixpkgs.config.allowUnfree = true;
+
 
   networking = {
     hostName = "nixos";

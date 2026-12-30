@@ -1,10 +1,6 @@
 { pkgs, ... }:
 {
-  imports = [
-    ./hardware-configuration.nix
-    ../modules/kde.nix
-    ../modules/keyd.nix
-  ];
+  imports = [ ./hardware-configuration.nix ];
   boot.loader.grub = {
     enable = true;
     device = "/dev/nvme0n1";
@@ -26,6 +22,33 @@
     alsa.support32Bit = true;
     pulse.enable = true;
   };
+
+  services.xserver.enable = true;
+  services.xserver.videoDrivers = [ "nvidia" ];
+  services.desktopManager.plasma6.enable = true;
+  services.displayManager.sddm = {
+    enable = true;
+    theme = "breeze";
+    wayland.enable = true;
+    enableHidpi = true;
+  };
+
+  services.keyd.enable = true;
+  services.keyd.keyboards.default = {
+    ids = [ "*" ];
+    settings = {
+      main = {
+        capslock = "layer(control)";
+        grave = "macro(G-4)";
+      };
+    };
+  };
+  environment.etc."libinput/local-overrides.quirks".text = ''
+    [Serial Keyboards]
+    MatchUdevType=keyboard
+    MatchName=keyd virtual keyboard
+    AttrKeyboardIntegration=internal
+  '';
 
   console.keyMap = "dk-latin1";
   time.timeZone = "Europe/Copenhagen";
@@ -69,14 +92,12 @@
     nvidiaSettings = true;
     open = true; # Listed here https://github.com/NVIDIA/open-gpu-kernel-modules
   };
-  services.xserver.videoDrivers = [ "nvidia" ];
 
   environment.systemPackages = with pkgs; [
     vim
     git
     wget
     curl
-    ghostty
   ];
 
   fonts.packages = with pkgs.nerd-fonts; [
